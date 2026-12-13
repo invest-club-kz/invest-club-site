@@ -23,3 +23,7 @@ Thumbs.db
 # IDE
 .vscode/*
 !.vscode/extensions.json
+
+# Wrangler local secrets
+.dev.vars*
+!.dev.vars.example
