@@ -158,19 +158,31 @@ const t = translations.feedback;
         font-weight: 500;
     }
 
+    html[lang="kz"] .welcome {
+        line-height: 1.4;
+    }
+
     .welcome h1 {
-        margin: 0 0 17px;
+        margin: 0 0 15px;
         font-size: 22px;
         line-height: 1.3;
         font-weight: 800;
         letter-spacing: -0.5px;
     }
 
+     html[lang="kz"] .welcome h1 {
+        margin: 0px 0 12px;
+    }   
+
     .welcome h2 {
         margin: 33px 0 15px;
         font-size: 20px;
         line-height: 1.4;
         font-weight: 800;
+    }
+
+    html[lang="kz"] .welcome h2 {
+        margin: 30px 0 12px;
     }
 
     .welcome p {
@@ -191,7 +203,7 @@ const t = translations.feedback;
     }
 
     .welcome .welcome-thanks {
-        margin-top: 15px;
+        margin-top: 20px;
         font-size: 17px;
         font-weight: 800;
     }
@@ -509,23 +521,23 @@ const t = translations.feedback;
         }
 
         .welcome h1 {
-        margin: 0 0 12px;
+        margin: 0 0 8px;
         font-size: 22px;
         line-height: 1.5;
         }
 
         .welcome h2 {
-        margin: 22px 0 8px;
+        margin: 20px 0 8px;
         font-size: 20px;
         line-height: 1.5;
         }
 
         .welcome p {
-        margin: 0 0 10px;
+        margin: 0 0 8px;
         }
 
         .welcome .welcome-thanks {
-        margin-top: 15px;
+        margin-top: 20px;
         font-size: 17px;
         }
 
@@ -735,7 +747,8 @@ const t = translations.feedback;
               &nbsp;{t.platformsTextMiddle}
               &nbsp;<a href="https://www.instagram.com/invest_club_kz">Instagram</a>,
               &nbsp;{t.platformsTextEnd}
-              &nbsp;<a href="https://www.youtube.com/@Invest_Club_KZ">YouTube</a>.
+              &nbsp;<a href="https://www.youtube.com/@Invest_Club_KZ">YouTube</a>
+              &nbsp;{t.platformsTextAfterYoutube}
             </p>
 
             <p class="welcome-thanks">{t.thanks}</p>
@@ -758,10 +771,6 @@ const t = translations.feedback;
                 data-rate-limit={t.rateLimit}
                 data-countdown={t.countdown}
                 data-countdown-unit={translations.lang === 'ru' ? 'сек.' : translations.lang === 'kz' ? 'сек.' : 'sec.'}
-                data-message-required={t.messageRequired}
-                data-message-too-long={t.messageTooLong}
-                data-contact-too-long={t.contactTooLong}
-                data-contact-invalid={t.contactInvalid}
                 data-number-locale={translations.lang === 'ru' ? 'ru-RU' : translations.lang === 'kz' ? 'kk-KZ' : 'en-US'}
                 >
                 <div class="field">
@@ -894,10 +903,6 @@ const t = translations.feedback;
             rateLimit: form.dataset.rateLimit,
             countdown: form.dataset.countdown,
             countdownUnit: form.dataset.countdownUnit,
-            messageRequired: form.dataset.messageRequired,
-            messageTooLong: form.dataset.messageTooLong,
-            contactTooLong: form.dataset.contactTooLong,
-            contactInvalid: form.dataset.contactInvalid,
             submit: form.dataset.submit,
         };
 
@@ -993,23 +998,13 @@ const t = translations.feedback;
             const website = websiteInput.value.trim();
 
             if (!message) {
-            showStatus(messages.messageRequired, 'error');
             updateButton();
             return;
             }
 
-            if (message.length > MAX_MESSAGE_LENGTH) {
-            showStatus(messages.messageTooLong, 'error');
-            return;
-            }
 
             if (contact.length > 254) {
-            showStatus(messages.contactTooLong, 'error');
-            return;
-            }
-
-            if (/[\r\n]/.test(contact)) {
-            showStatus(messages.contactInvalid, 'error');
+            updateButton();
             return;
             }
 

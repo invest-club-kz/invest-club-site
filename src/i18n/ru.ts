@@ -86,6 +86,7 @@ export const ru = {
     platformsTextStart: 'Читайте нас в',
     platformsTextMiddle: 'и',
     platformsTextEnd: 'смотрите на',
+    platformsTextAfterYoutube:'',
 
     thanks: 'Спасибо, что помогаете делать Invest Club KZ лучше!',
 
@@ -102,12 +103,6 @@ export const ru = {
     error: 'Не удалось отправить сообщение. Попробуйте позже.',
     rateLimit: 'Вы отправили слишком много обращений. Пожалуйста, подождите и попробуйте позже.',
     countdown: 'Повторите через',
-
-    messageCounter: 'символов',
-    messageRequired: 'Введите сообщение.',
-    messageTooLong: 'Сообщение не должно превышать 10 000 символов.',
-    contactTooLong: 'Контакт не должен превышать 254 символа.',
-    contactInvalid: 'Проверьте правильность контактных данных.',
 
     disclaimerTitle: 'Дисклеймер:',
     disclaimerText: 'материалы сайта носят информационно-образовательный характер и не являются индивидуальной инвестиционной рекомендацией.',
