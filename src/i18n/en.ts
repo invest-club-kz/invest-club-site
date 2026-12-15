@@ -68,24 +68,49 @@ export const en = {
   },
 
   feedback: {
-    title: 'Contact Us',
-    description:
-      'We welcome your questions, suggestions and feedback.',
+    homeButton: 'Home',
+    title: 'Feedback',
+    description: 'We welcome your questions, suggestions and feedback. If you have ideas for improving Invest Club KZ, have noticed an error or would like to share your opinion, please write to us. Every message helps us make the project better.',
+
+    introTitle: 'We welcome your feedback',
+    introText: 'Send us your questions, suggestions and comments using this form. If you would like a reply, please provide your email or Telegram contact. Contact details are optional.',
+
+    telegramTitle: 'Join us on Telegram',
+    telegramText: 'Invest Club KZ publishes updates on its Telegram channel more frequently than on the website. In our community chat, you can ask questions and discuss investing and finance.',
+    telegramNoteStart: 'Important: to post in the',
+    telegramNoteMiddle: 'you must also subscribe to our',
+    telegramNoteEnd: 'This helps protect the community from spam and bots.',
+    telegramChatLink: 'chat',
+    telegramChannelLink: 'main channel',
+
+    platformsTitle: 'Find us on other platforms',
+    platformsTextStart: 'Follow us on',
+    platformsTextMiddle: 'and',
+    platformsTextEnd: 'and watch our videos on',
+
+    thanks: 'Thank you for helping us make Invest Club KZ better!',
+
     messageLabel: 'Your message',
     messagePlaceholder: 'Enter your message...',
-    contactLabel: 'Contact details for a reply',
-    contactPlaceholder:
-      'Email or another contact method (optional)',
+    contactLabel: 'Email or Telegram (@username)',
+    contactNote: '(optional)',
+    contactPlaceholder: 'Enter your contact details for a reply',
+    messageNote: '(max. 10,000 characters)',
     submit: 'Send Message',
+    sending: 'Sending...',
+
     success: 'Your message has been sent successfully. Thank you!',
-    error:
-      'Unable to send your message. Please try again later.',
-    validation: {
-      messageRequired: 'Please enter your message.',
-      messageTooShort: 'Your message is too short.',
-      messageTooLong: 'Your message exceeds the allowed length.',
-      contactTooLong: 'Your contact details are too long.',
-      contactInvalid: 'Please check your contact details.',
-    },
+    error: 'Unable to send your message. Please try again later.',
+    rateLimit: 'You have sent too many messages. Please wait and try again later.',
+    countdown: 'Try again in',
+
+    messageCounter: 'characters',
+    messageRequired: 'Please enter your message.',
+    messageTooLong: 'Your message must not exceed 10,000 characters.',
+    contactTooLong: 'Contact details must not exceed 254 characters.',
+    contactInvalid: 'Please check your contact details.',
+
+    disclaimerTitle: 'Disclaimer:',
+    disclaimerText: 'The website materials are for informational and educational purposes only and do not constitute individual investment advice.',
   },
 };

@@ -1,11 +1,22 @@
+
 ---
 import { ru } from '../../i18n/ru';
+import { kz } from '../../i18n/kz';
+import { en } from '../../i18n/en';
 
 export function getStaticPaths() {
   return [
     {
       params: { lang: 'ru' },
       props: { translations: ru },
+    },
+    {
+      params: { lang: 'kz' },
+      props: { translations: kz },
+    },
+    {
+      params: { lang: 'en' },
+      props: { translations: en },
     },
   ];
 }
@@ -15,7 +26,7 @@ const t = translations.feedback;
 ---
 
 <!doctype html>
-<html lang="ru">
+<html lang={translations.lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -32,645 +43,654 @@ const t = translations.feedback;
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <style is:inline>
-  * {
-    box-sizing: border-box;
-  }
+    * {
+        box-sizing: border-box;
+    }
 
-  html {
-    min-width: 320px;
-    -webkit-text-size-adjust: 100%;
-    background: #10243d;
-  }
+    html {
+        min-width: 320px;
+        -webkit-text-size-adjust: 100%;
+        background: #10243d;
+    }
 
-  body {
-    margin: 0;
-    font-family: 'Manrope', sans-serif;
-    color: #10243d;
-    background: #10243d;
-    -webkit-font-smoothing: antialiased;
-  }
+    body {
+        margin: 0;
+        font-family: 'Manrope', sans-serif;
+        color: #10243d;
+        background: #10243d;
+        -webkit-font-smoothing: antialiased;
+    }
 
-  .page {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
+    .page {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
 
-  /* HEADER */
+    /* HEADER */
 
-  .header {
-    width: 100%;
-    height: 90px;
-    flex-shrink: 0;
-    background: #10243d;
-  }
+    .header {
+        width: 100%;
+        height: 90px;
+        flex-shrink: 0;
+        background: #10243d;
+    }
 
-  .header-inner,
-  .footer-inner {
-    width: calc(100% - 64px);
-    max-width: 1120px;
-    height: 100%;
-    margin: 0 auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
+    .header-inner,
+    .footer-inner {
+        width: calc(100% - 64px);
+        max-width: 1120px;
+        height: 100%;
+        margin: 0 auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
 
-  .logo {
-    display: inline-flex;
-    align-items: center;
-  }
+    .logo {
+        display: inline-flex;
+        align-items: center;
+    }
 
-  .logo img {
-    display: block;
-    height: 58px;
-    width: auto;
-  }
+    .logo img {
+        display: block;
+        height: 58px;
+        width: auto;
+    }
 
-  .home-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 48px;
-    padding: 0 24px;
-    border: 1px solid #c79c40;
-    border-radius: 7px;
-    color: #f2f6ff;
-    font-size: 20px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background 0.2s ease, color 0.2s ease;
-  }
+    .home-button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0 24px;
+        border: 1px solid #c79c40;
+        border-radius: 7px;
+        color: #f2f6ff;
+        font-size: 20px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+    }
 
-  .home-button:hover {
-    background: #c79c40;
-    color: #10243d;
-  }
+    .home-button:hover {
+        background: #c79c40;
+        color: #10243d;
+    }
 
-  /* MAIN */
+    /* MAIN */
 
-  .main {
-    width: 100%;
-    height: 700px;
-    flex-shrink: 0;
-    background: #f2f6ff;
-  }
+    .main {
+        width: 100%;
+        height: 700px;
+        flex-shrink: 0;
+        background: #f2f6ff;
+    }
 
-  .content {
-    width: calc(100% - 64px);
-    max-width: 1120px;
-    height: calc(100% - 80px);
-    margin: 40px auto;
-    display: flex;
-    align-items: stretch;
-  }
+    .content {
+        width: calc(100% - 64px);
+        max-width: 1120px;
+        height: calc(100% - 80px);
+        margin: 40px auto;
+        display: flex;
+        align-items: stretch;
+    }
 
-  /* LEFT COLUMN */
+    /* LEFT COLUMN */
 
-  .welcome {
-    flex: 0 0 465px;
-    min-width: 0;
-    margin-right: 48px;
-    height: calc(100% - 10px);
-    margin-top: 10px;
-    display: flex;
-    flex-direction: column;
-    color: #10243d;
-    font-size: 17px;
-    line-height: 1.7;
-    font-weight: 500;
-  }
+    .welcome {
+        flex: 0 0 465px;
+        min-width: 0;
+        margin-right: 48px;
+        height: calc(100% - 10px);
+        margin-top: 10px;
+        display: flex;
+        flex-direction: column;
+        color: #10243d;
+        font-size: 17px;
+        line-height: 1.7;
+        font-weight: 500;
+    }
 
-  .welcome h1 {
-    margin: 0 0 17px;
-    font-size: 22px;
-    line-height: 1.3;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-  }
+    .welcome h1 {
+        margin: 0 0 17px;
+        font-size: 22px;
+        line-height: 1.3;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+    }
 
-  .welcome h2 {
-    margin: 33px 0 15px;
-    font-size: 20px;
-    line-height: 1.4;
-    font-weight: 800;
-  }
+    .welcome h2 {
+        margin: 33px 0 15px;
+        font-size: 20px;
+        line-height: 1.4;
+        font-weight: 800;
+    }
 
-  .welcome p {
-    margin: 0 0 10px;
-  }
+    .welcome p {
+        margin: 0 0 10px;
+    }
 
-  .welcome a {
-    color: #9a762c;
-    font-weight: 800;
-    text-decoration: underline;
-    -webkit-text-decoration-color: rgba(154, 118, 44, 0.45);
-    text-decoration-color: rgba(154, 118, 44, 0.45);
-    text-underline-offset: 3px;
-  }
+    .welcome a {
+        color: #9a762c;
+        font-weight: 800;
+        text-decoration: underline;
+        -webkit-text-decoration-color: rgba(154, 118, 44, 0.45);
+        text-decoration-color: rgba(154, 118, 44, 0.45);
+        text-underline-offset: 3px;
+    }
 
-  .welcome a:hover {
-    color: #c79c40;
-  }
+    .welcome a:hover {
+        color: #c79c40;
+    }
 
-  .welcome .welcome-thanks {
-    margin-top: 15px;
-    font-size: 17px;
-    font-weight: 800;
-  }
+    .welcome .welcome-thanks {
+        margin-top: 15px;
+        font-size: 17px;
+        font-weight: 800;
+    }
 
-  .welcome .welcome-note {
-    margin-top: 9px;
-    font-size: 12px;
-    font-weight: 600;
-  }
+    .welcome .welcome-note {
+        margin-top: 9px;
+        font-size: 12px;
+        font-weight: 600;
+    }
 
-  /* RIGHT COLUMN: FORM */
+    /* RIGHT COLUMN: FORM */
 
-  .form-column {
-    flex: 1 1 0%;
-    min-width: 0;
-    display: flex;
-  }
+    .form-column {
+        flex: 1 1 0%;
+        min-width: 0;
+        display: flex;
+    }
 
-  .feedback-card {
-    width: 100%;
-    flex: 1;
-    padding: 30px;
-    border: 2px solid #10243d;
-    border-radius: 12px;
-    color: #10243d;
-  }
+    .feedback-card {
+        width: 100%;
+        flex: 1;
+        padding: 30px;
+        border: 2px solid #10243d;
+        border-radius: 12px;
+        color: #10243d;
+    }
 
-  .field {
-    margin-bottom: 25px;
-  }
+    .field {
+        margin-bottom: 25px;
+    }
 
-  .field label {
-    display: block;
-    margin-bottom: 10px;
-    color: #10243d;
-    font-size: 17px;
-    line-height: 1.45;
-    font-weight: 800;
-  }
+    .field label {
+        display: block;
+        margin-bottom: 10px;
+        color: #10243d;
+        font-size: 17px;
+        line-height: 1.45;
+        font-weight: 800;
+    }
 
-  .label-note {
-    display: block;
-    font-size: 15px;
-    font-weight: 500;
-  }
+    .label-note {
+        display: block;
+        font-size: 15px;
+        font-weight: 500;
+    }
 
-  .field input,
-  .field textarea {
-    -webkit-appearance: none;
-    appearance: none;
-    display: block;
-    width: 100%;
-    border: 1px solid #cbd5e3;
-    border-radius: 7px;
-    outline: none;
-    background: transparent;
-    color: #10243d;
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 500;
-    transition: border-color 0.2s ease, background 0.2s ease;
-  }
+    .field input,
+    .field textarea {
+        -webkit-appearance: none;
+        appearance: none;
+        display: block;
+        width: 100%;
+        border: 1px solid #cbd5e3;
+        border-radius: 7px;
+        outline: none;
+        background: transparent;
+        color: #10243d;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 500;
+        transition: border-color 0.2s ease, background 0.2s ease;
+    }
 
-  .field input {
-    height: 46px;
-    padding: 0 13px;
-  }
+    .field input {
+        height: 46px;
+        padding: 0 13px;
+    }
 
-  .message-input-wrap {
-    position: relative;
-    width: 100%;
-  }
+    .message-input-wrap {
+        position: relative;
+        width: 100%;
+    }
 
-  .field textarea {
-    min-height: 275px;
-    padding: 12px 13px;
-    resize: none;
-    line-height: 1.6;
-  }
+    .field textarea {
+        min-height: 275px;
+        padding: 12px 13px;
+        resize: none;
+        line-height: 1.6;
+    }
 
-  .field input::placeholder,
-  .field textarea::placeholder {
-    color: #8795a8;
-  }
+    .field input::placeholder,
+    .field textarea::placeholder {
+        color: #8795a8;
+    }
 
-  .field input:focus,
-  .field textarea:focus {
-    border-color: #c79c40;
-    background: rgba(255, 255, 255, 0.35);
-  }
+    .field input:focus,
+    .field textarea:focus {
+        border-color: #c79c40;
+        background: rgba(255, 255, 255, 0.35);
+    }
 
-  .field textarea:disabled {
-    opacity: 1;
-    color: #8795a8;
-    cursor: not-allowed;
-  }
+    .field textarea:disabled {
+        opacity: 1;
+        color: #8795a8;
+        cursor: not-allowed;
+    }
 
-  .textarea-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 7px;
-  }
+    .textarea-footer {
+        display: flex;
+        justify-content: flex-end;
+        margin-top: 7px;
+    }
 
-  .counter {
-    color: #8795a8;
-    font-size: 11px;
-    font-weight: 600;
-    font-variant-numeric: tabular-nums;
-  }
+    .counter {
+        color: #8795a8;
+        font-size: 11px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
 
-  .honeypot {
-    position: absolute;
-    left: -10000px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
+    .honeypot {
+        position: absolute;
+        left: -10000px;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
 
 
 
 
     /* STATUS MESSAGE INSIDE TEXTAREA */
 
-  #form-status {
-    display: none;
-    position: absolute;
-    top: auto;
-    left: 1px;
-    right: 1px;
-    bottom: 1px;
-    z-index: 2;
-    height: 48px;
-    min-height: 48px;
-    max-height: 48px;
-    box-sizing: border-box;
-    align-items: center;
-    justify-content: center;
-    margin: 0;
-    padding: 0 13px;
-    border-radius: 0 0 6px 6px;
-    font-size: 13px;
-    line-height: 1.4;
-    font-weight: 600;
-    text-align: center;
-    pointer-events: none;
-  }
-
-  #form-status.success {
-    display: flex;
-    color: #236344;
-    background: #edf8f1;
-    border: 1px solid #d2eadb;
-  }
-
-  #form-status.error {
-    display: flex;
-    color: #9c3939;
-    background: #fff2f0;
-    border: 1px solid #f2d8d4;
-  }
-
-
-
-  .submit-button {
-    -webkit-appearance: none;
-    appearance: none;
-    width: 100%;
-    min-height: 49px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 1px solid #cbd5e3;
-    border-radius: 7px;
-    background: #e4eaf2;
-    color: #8795a8;
-    font-family: inherit;
-    font-size: 17px;
-    font-weight: 800;
-    cursor: not-allowed;
-    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-  }
-
-  .submit-button:not(:disabled) {
-    border-color: #c79c40;
-    background: #10243d;
-    color: #c79c40;
-    cursor: pointer;
-  }
-
-  .submit-button:not(:disabled):hover {
-    background: #26384a;
-  }
-
-  /* FOOTER */
-
-  .footer {
-    flex: 1;
-    min-height: 100px;
-    background: #10243d;
-    color: #f2f6ff;
-  }
-
-  .footer-inner {
-    align-items: flex-start;
-    padding-top: 22px;
-    padding-bottom: 22px;
-  }
-
-  .footer-info {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .footer-brand {
-    display: inline-block;
-    margin-bottom: 5px;
-    color: #f2f6ff;
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: -0.5px;
-    line-height: 1.3;
-    text-decoration: none;
-  }
-
-  .disclaimer {
-    width: 100%;
-    margin: 8px 0 0;
-    color: #f2f6ff;
-    font-size: 14.5px;
-    font-weight: 600;
-    line-height: 1.5;
-  }
-
-  .disclaimer strong,
-  .disclaimer span {
-    display: block;
-  }
-
-  .footer-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .social-links {
-    display: flex;
-    align-items: center;
-    margin-left: 20px;
-  }
-
-  .social-links a {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.2s ease;
-  }
-
-  .social-links a + a {
-    margin-left: 22px;
-  }
-
-  .social-links a:hover {
-    opacity: 0.65;
-  }
-
-  .social-links svg {
-    width: 24px;
-    height: 24px;
-    fill: none;
-    stroke: #f2f6ff;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  /* TABLET AND MOBILE: VERTICAL LAYOUT */
-
-  @media (max-width: 1023px) {
-
-    .header {
-      height: 60px;
+    #form-status {
+        display: none;
+        position: absolute;
+        top: auto;
+        left: 1px;
+        right: 1px;
+        bottom: 1px;
+        z-index: 2;
+        height: 48px;
+        min-height: 48px;
+        max-height: 48px;
+        box-sizing: border-box;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+        padding: 0 13px;
+        border-radius: 0 0 6px 6px;
+        font-size: 13px;
+        line-height: 1.4;
+        font-weight: 600;
+        text-align: center;
+        pointer-events: none;
     }
 
-    .logo img {
-      height: 38px;
+    #form-status.success {
+        display: flex;
+        color: #236344;
+        background: #edf8f1;
+        border: 1px solid #d2eadb;
     }
 
-    .home-button {
-      min-height: 36px;
-      padding: 0 18px;
-      font-size: 18px;
-      border-width: 1px;
-      border-radius: 5.25px;
+    #form-status.error {
+        display: flex;
+        color: #9c3939;
+        background: #fff2f0;
+        border: 1px solid #f2d8d4;
     }
 
-    .main {
-      height: auto;
-    }
 
-    .content {
-      width: calc(100% - 64px);
-      height: auto;
-      margin: 32px auto;
-      display: block;
-    }
-
-    .welcome {
-      width: 100%;
-      height: auto;
-      margin-top: 0;
-      margin-right: 0;
-      display: block;
-      font-size: 17px;
-      line-height: 1.5;
-    }
-
-    .welcome h1 {
-      margin: 0 0 12px;
-      font-size: 22px;
-      line-height: 1.5;
-    }
-
-    .welcome h2 {
-      margin: 22px 0 8px;
-      font-size: 20px;
-      line-height: 1.5;
-    }
-
-    .welcome p {
-      margin: 0 0 10px;
-    }
-
-    .welcome .welcome-thanks {
-      margin-top: 15px;
-      font-size: 17px;
-    }
-
-    .form-column {
-      width: 100%;
-      margin-top: 38px;
-    }
-
-    .feedback-card {
-      width: 100%;
-    }
-  }
-
-  /* PROPORTIONAL SCALING: BELOW 500px */
-
-  @media (max-width: 499px) {
-    body {
-      --scale: 0.2vw;
-    }
-
-    .header {
-      height: calc(60 * var(--scale));
-    }
-
-    .header-inner,
-    .footer-inner {
-      width: calc(100% - 64 * var(--scale));
-    }
-
-    .logo img {
-      height: calc(38 * var(--scale));
-    }
-
-    .home-button {
-      min-height: calc(36 * var(--scale));
-      padding: 0 calc(18 * var(--scale));
-      font-size: calc(18 * var(--scale));
-      border-width: calc(1 * var(--scale));
-      border-radius: calc(5.25 * var(--scale));
-    }
-
-    .content {
-      width: calc(100% - 64 * var(--scale));
-      margin: calc(32 * var(--scale)) auto;
-    }
-
-    .form-column {
-      margin-top: calc(38 * var(--scale));
-    }
-
-    .welcome {
-      font-size: calc(17 * var(--scale));
-      line-height: 1.5;
-    }
-
-    .welcome h1 {
-      margin-bottom: calc(12 * var(--scale));
-      font-size: calc(22 * var(--scale));
-    }
-
-    .welcome h2 {
-      margin: calc(22 * var(--scale)) 0 calc(8 * var(--scale));
-      font-size: calc(20 * var(--scale));
-    }
-
-    .welcome p {
-      margin-bottom: calc(10 * var(--scale));
-    }
-
-    .welcome .welcome-thanks {
-      margin-top: calc(15 * var(--scale));
-      font-size: calc(17 * var(--scale));
-    }
-
-    .feedback-card {
-      padding: calc(30 * var(--scale));
-      border-width: calc(2 * var(--scale));
-      border-radius: calc(12 * var(--scale));
-    }
-
-    .field {
-      margin-bottom: calc(25 * var(--scale));
-    }
-
-    .field label {
-      margin-bottom: calc(10 * var(--scale));
-      font-size: calc(17 * var(--scale));
-    }
-
-    .label-note {
-      font-size: calc(15 * var(--scale));
-    }
-
-    .field input,
-    .field textarea {
-      font-size: calc(17 * var(--scale));
-      border-radius: calc(7 * var(--scale));
-    }
-
-    .field input {
-      height: calc(46 * var(--scale));
-      padding: 0 calc(13 * var(--scale));
-    }
-
-    .field textarea {
-      min-height: calc(275 * var(--scale));
-      padding: calc(12 * var(--scale)) calc(13 * var(--scale));
-    }
-
-    .textarea-footer {
-      margin-top: calc(7 * var(--scale));
-    }
-
-    .counter {
-      font-size: calc(11 * var(--scale));
-    }
 
     .submit-button {
-      min-height: calc(49 * var(--scale));
-      font-size: calc(17 * var(--scale));
-      border-radius: calc(7 * var(--scale));
+        -webkit-appearance: none;
+        appearance: none;
+        width: 100%;
+        min-height: 49px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #cbd5e3;
+        border-radius: 7px;
+        background: #e4eaf2;
+        color: #8795a8;
+        font-family: inherit;
+        font-size: 17px;
+        font-weight: 800;
+        cursor: not-allowed;
+        transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
 
-    #form-status {
-      top: auto;
-      height: calc(48 * var(--scale));
-      min-height: calc(48 * var(--scale));
-      max-height: calc(48 * var(--scale));
-      padding: 0 calc(13 * var(--scale));
-      font-size: calc(12 * var(--scale));
+    .submit-button:not(:disabled) {
+        border-color: #c79c40;
+        background: #10243d;
+        color: #c79c40;
+        cursor: pointer;
+    }
+
+    .submit-button:not(:disabled):hover {
+        background: #26384a;
+    }
+
+    /* FOOTER */
+
+    .footer {
+        flex: 1;
+        min-height: 100px;
+        background: #10243d;
+        color: #f2f6ff;
     }
 
     .footer-inner {
-      padding-top: calc(22 * var(--scale));
-      padding-bottom: calc(22 * var(--scale));
+        align-items: flex-start;
+        padding-top: 22px;
+        padding-bottom: 22px;
+    }
+
+    .footer-info {
+        width: 100%;
+        min-width: 0;
     }
 
     .footer-brand {
-      margin-bottom: calc(5 * var(--scale));
-      font-size: calc(23 * var(--scale));
+        display: inline-block;
+        margin-bottom: 5px;
+        color: #f2f6ff;
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        line-height: 1.3;
+        text-decoration: none;
     }
 
     .disclaimer {
-      margin-top: calc(8 * var(--scale));
-      font-size: calc(14.5 * var(--scale));
+        width: 100%;
+        margin: 8px 0 0;
+        color: #f2f6ff;
+        font-size: 14.5px;
+        font-weight: 600;
+        line-height: 1.5;
+    }
+
+    .disclaimer strong,
+    .disclaimer span {
+        display: block;
+    }
+
+    .footer-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
     }
 
     .social-links {
-      margin-left: calc(20 * var(--scale));
+        display: flex;
+        align-items: center;
+        margin-left: 20px;
+    }
+
+    .social-links a {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: opacity 0.2s ease;
     }
 
     .social-links a + a {
-      margin-left: calc(22 * var(--scale));
+        margin-left: 22px;
+    }
+
+    .social-links a:hover {
+        opacity: 0.65;
     }
 
     .social-links svg {
-      width: calc(24 * var(--scale));
-      height: calc(24 * var(--scale));
+        width: 24px;
+        height: 24px;
+        fill: none;
+        stroke: #f2f6ff;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
     }
-  }
+
+    /* TABLET AND MOBILE: VERTICAL LAYOUT */
+
+    @media (max-width: 1023px) {
+
+        .header {
+        height: 60px;
+        }
+
+        .logo img {
+        height: 38px;
+        }
+
+        .home-button {
+        min-height: 36px;
+        padding: 0 18px;
+        font-size: 18px;
+        border-width: 1px;
+        border-radius: 5.25px;
+        }
+
+        .main {
+        height: auto;
+        }
+
+        .content {
+        width: calc(100% - 64px);
+        height: auto;
+        margin: 32px auto;
+        display: block;
+        }
+
+        .welcome {
+        width: 100%;
+        height: auto;
+        margin-top: 0;
+        margin-right: 0;
+        display: block;
+        font-size: 17px;
+        line-height: 1.5;
+        }
+
+        .welcome h1 {
+        margin: 0 0 12px;
+        font-size: 22px;
+        line-height: 1.5;
+        }
+
+        .welcome h2 {
+        margin: 22px 0 8px;
+        font-size: 20px;
+        line-height: 1.5;
+        }
+
+        .welcome p {
+        margin: 0 0 10px;
+        }
+
+        .welcome .welcome-thanks {
+        margin-top: 15px;
+        font-size: 17px;
+        }
+
+        .form-column {
+        width: 100%;
+        margin-top: 38px;
+        }
+
+        .feedback-card {
+        width: 100%;
+        }
+    }
+
+    /* PROPORTIONAL SCALING: BELOW 500px */
+
+    @media (max-width: 499px) {
+        body {
+        --scale: 0.2vw;
+        }
+
+        .header {
+        height: calc(60 * var(--scale));
+        }
+
+        .header-inner,
+        .footer-inner {
+        width: calc(100% - 64 * var(--scale));
+        }
+
+        .logo img {
+        height: calc(38 * var(--scale));
+        }
+
+        .home-button {
+        min-height: calc(36 * var(--scale));
+        padding: 0 calc(18 * var(--scale));
+        font-size: calc(18 * var(--scale));
+        border-width: calc(1 * var(--scale));
+        border-radius: calc(5.25 * var(--scale));
+        }
+
+        .content {
+        width: calc(100% - 64 * var(--scale));
+        margin: calc(32 * var(--scale)) auto;
+        }
+
+        .form-column {
+        margin-top: calc(38 * var(--scale));
+        }
+
+        .welcome {
+        font-size: calc(17 * var(--scale));
+        line-height: 1.5;
+        }
+
+        .welcome h1 {
+        margin-bottom: calc(12 * var(--scale));
+        font-size: calc(22 * var(--scale));
+        }
+
+        .welcome h2 {
+        margin: calc(22 * var(--scale)) 0 calc(8 * var(--scale));
+        font-size: calc(20 * var(--scale));
+        }
+
+        .welcome p {
+        margin-bottom: calc(10 * var(--scale));
+        }
+
+        .welcome .welcome-thanks {
+        margin-top: calc(15 * var(--scale));
+        font-size: calc(17 * var(--scale));
+        }
+
+        .feedback-card {
+        padding: calc(30 * var(--scale));
+        border-width: calc(2 * var(--scale));
+        border-radius: calc(12 * var(--scale));
+        }
+
+        .field {
+        margin-bottom: calc(25 * var(--scale));
+        }
+
+        .field label {
+        margin-bottom: calc(10 * var(--scale));
+        font-size: calc(17 * var(--scale));
+        }
+
+        .label-note {
+        font-size: calc(15 * var(--scale));
+        }
+
+        .field input,
+        .field textarea {
+        font-size: calc(17 * var(--scale));
+        border-radius: calc(7 * var(--scale));
+        }
+
+        .field input {
+        height: calc(46 * var(--scale));
+        padding: 0 calc(13 * var(--scale));
+        }
+
+        .field textarea {
+        min-height: calc(275 * var(--scale));
+        padding: calc(12 * var(--scale)) calc(13 * var(--scale));
+        }
+
+        .textarea-footer {
+        margin-top: calc(7 * var(--scale));
+        }
+
+        .counter {
+        font-size: calc(11 * var(--scale));
+        }
+
+        .submit-button {
+        min-height: calc(49 * var(--scale));
+        font-size: calc(17 * var(--scale));
+        border-radius: calc(7 * var(--scale));
+        }
+
+        #form-status {
+        top: auto;
+        height: calc(48 * var(--scale));
+        min-height: calc(48 * var(--scale));
+        max-height: calc(48 * var(--scale));
+        padding: 0 calc(13 * var(--scale));
+        font-size: calc(12 * var(--scale));
+        }
+
+        .footer-inner {
+        padding-top: calc(22 * var(--scale));
+        padding-bottom: calc(22 * var(--scale));
+        }
+
+        .footer-brand {
+        margin-bottom: calc(5 * var(--scale));
+        font-size: calc(23 * var(--scale));
+        }
+
+        .disclaimer {
+        margin-top: calc(8 * var(--scale));
+        font-size: calc(14.5 * var(--scale));
+        }
+
+        .social-links {
+        margin-left: calc(20 * var(--scale));
+        }
+
+        .social-links a + a {
+        margin-left: calc(22 * var(--scale));
+        }
+
+        .social-links svg {
+        width: calc(24 * var(--scale));
+        height: calc(24 * var(--scale));
+        }
+      }
+
+      html[lang="kz"] body {
+        font-family: 'Onest', sans-serif;
+      }
+
     </style>
   </head>
 
@@ -678,12 +698,12 @@ const t = translations.feedback;
     <div class="page">
       <header class="header">
         <div class="header-inner">
-          <a class="logo" href="/ru/" aria-label="Invest Club KZ — главная">
+          <a class="logo" href={`/${translations.lang}/`} aria-label="Invest Club KZ — главная">
             <img src="/images/logo/logo-gold-2.svg" alt="Invest Club KZ" />
           </a>
 
-          <a class="home-button" href="/ru/">
-            на главную
+          <a class="home-button" href={`/${translations.lang}/`}>
+            {t.homeButton}
           </a>
         </div>
       </header>
@@ -691,101 +711,113 @@ const t = translations.feedback;
       <main class="main">
         <div class="content">
           <section class="welcome">
-            <h1>Будем рады обратной связи</h1>
+            <h1>{t.introTitle}</h1>
+
+            <p>{t.introText}</p>
+
+            <h2>{t.telegramTitle}</h2>
+
+            <p>	{t.telegramText}</p>
 
             <p>
-              Оставляйте свои вопросы, предложения и замечания через эту форму.
-              Если хотите получить ответ, укажите email или Telegram.
-              Контактные данные необязательны.
+              {t.telegramNoteStart}
+              &nbsp;<a href="https://t.me/Invest_Club_KZ_chat">{t.telegramChatLink}</a>
+              &nbsp;{t.telegramNoteMiddle}
+              &nbsp;<a href="https://t.me/invest_club_kz">{t.telegramChannelLink}</a>.
+              &nbsp;{t.telegramNoteEnd}
             </p>
 
-            <h2>Присоединяйтесь к нам в Telegram</h2>
+            <h2>{t.platformsTitle}</h2>
 
             <p>
-              В канале Invest Club KZ публикации выходят чаще, чем на сайте.
-              А в чате нашего сообщества можно задавать вопросы и обсуждать
-              инвестиции и финансы.
-            </p>
-
-            <p>
-              Важно: чтобы писать в
-              &nbsp;<a href="https://t.me/Invest_Club_KZ_chat">чате</a>
-              &nbsp;необходимо подписаться также на
-              &nbsp;<a href="https://t.me/invest_club_kz">основной канал</a>.
-              &nbsp;Это помогает защитить сообщество от спама и ботов.
-            </p>
-
-            <h2>Мы на других площадках</h2>
-
-            <p>
-              Читайте нас в
+              {t.platformsTextStart}
               &nbsp;<a href="https://www.threads.com/@invest_club_kz">Threads</a>
-              &nbsp;и <a href="https://www.instagram.com/invest_club_kz">Instagram</a>
-              &nbsp;смотрите на <a href="https://www.youtube.com/@Invest_Club_KZ">YouTube</a>
+              &nbsp;{t.platformsTextMiddle}
+              &nbsp;<a href="https://www.instagram.com/invest_club_kz">Instagram</a>,
+              &nbsp;{t.platformsTextEnd}
+              &nbsp;<a href="https://www.youtube.com/@Invest_Club_KZ">YouTube</a>.
             </p>
 
-            <p class="welcome-thanks">
-              Спасибо, что помогаете делать Invest Club KZ лучше!
-            </p>
+            <p class="welcome-thanks">{t.thanks}</p>
           </section>
 
           <section class="form-column">
             <div class="feedback-card">
-              <form id="feedback-form">
+              <form
+                id="feedback-form"
+                data-contact-label={t.contactLabel}
+                data-contact-note={t.contactNote}
+                data-contact-placeholder={t.contactPlaceholder}
+                data-message-label={t.messageLabel}
+                data-message-note={t.messageNote}
+                data-message-placeholder={t.messagePlaceholder}
+                data-submit={t.submit}
+                data-sending={t.sending}
+                data-success={t.success}
+                data-error={t.error}
+                data-rate-limit={t.rateLimit}
+                data-countdown={t.countdown}
+                data-countdown-unit={translations.lang === 'ru' ? 'сек.' : translations.lang === 'kz' ? 'сек.' : 'sec.'}
+                data-message-required={t.messageRequired}
+                data-message-too-long={t.messageTooLong}
+                data-contact-too-long={t.contactTooLong}
+                data-contact-invalid={t.contactInvalid}
+                data-number-locale={translations.lang === 'ru' ? 'ru-RU' : translations.lang === 'kz' ? 'kk-KZ' : 'en-US'}
+                >
                 <div class="field">
-                  <label for="contact">
-                    Email или Telegram (@username)
-                    <span class="label-note">(необязательно)</span>
-                  </label>
-                  <input
+                    <label for="contact">
+                    {t.contactLabel}
+                    <span class="label-note">{t.contactNote}</span>
+                    </label>
+                    <input
                     id="contact"
                     name="contact"
                     type="text"
                     maxlength="254"
-                    placeholder="Укажите контакт для ответа"
+                    placeholder={t.contactPlaceholder}
                     autocomplete="off"
-                  />
+                    />
                 </div>
 
                 <div class="field message-field">
-                  <label for="message">
-                    Сообщение или предложение
-                    <span class="label-note">(макс. 10 000 символов)</span>
-                  </label>
+                    <label for="message">
+                      {t.messageLabel}
+                    <span class="label-note">{t.messageNote}</span>
+                    </label>
 
-                  <div class="message-input-wrap">
+                    <div class="message-input-wrap">
                     <textarea
-                      id="message"
-                      name="message"
-                      maxlength="10000"
-                      rows="7"
-                      placeholder="Введите сообщение..."
-                      required
+                        id="message"
+                        name="message"
+                        maxlength="10000"
+                        rows="7"
+                        placeholder={t.messagePlaceholder}
+                        required
                     ></textarea>
 
                     <div id="form-status" class="form-status" role="status" aria-live="polite"></div>
-                  </div>
+                    </div>
 
-                  <div class="textarea-footer">
+                    <div class="textarea-footer">
                     <span id="message-counter" class="counter">0 / 10 000</span>
-                  </div>
+                    </div>
                 </div>
 
                 <div class="honeypot" aria-hidden="true">
-                  <label for="website">Website</label>
-                  <input
+                    <label for="website">Website</label>
+                    <input
                     id="website"
                     name="website"
                     type="text"
                     tabindex="-1"
                     autocomplete="off"
-                  />
+                    />
                 </div>
 
                 <button class="submit-button" id="submit-button" type="submit" disabled>
-                  <span>Отправить сообщение</span>
+                    <span>{t.submit}</span>
                 </button>
-              </form>
+                </form>
             </div>
           </section>
         </div>
@@ -795,7 +827,7 @@ const t = translations.feedback;
         <div class="footer-inner">
           <div class="footer-info">
             <div class="footer-top">
-              <a href="/ru/" class="footer-brand">
+              <a href={`/${translations.lang}/`} class="footer-brand">
                 {translations.footer.brand}
               </a>
 
@@ -844,194 +876,200 @@ const t = translations.feedback;
 
     <!-- Синтаксис без ?. и catch {}: их не понимает iPadOS 11.0 -->
     <script is:inline>
-  (function () {
-    const form = document.querySelector('#feedback-form');
-    const messageInput = document.querySelector('#message');
-    const contactInput = document.querySelector('#contact');
-    const websiteInput = document.querySelector('#website');
-    const counter = document.querySelector('#message-counter');
-    const submitButton = document.querySelector('#submit-button');
-    const statusElement = document.querySelector('#form-status');
+      (function () {
+        const form = document.querySelector('#feedback-form');
+        const messageInput = document.querySelector('#message');
+        const contactInput = document.querySelector('#contact');
+        const websiteInput = document.querySelector('#website');
+        const counter = document.querySelector('#message-counter');
+        const submitButton = document.querySelector('#submit-button');
+        const statusElement = document.querySelector('#form-status');
 
-    const MAX_MESSAGE_LENGTH = 10000;
+        const MAX_MESSAGE_LENGTH = 10000;
 
-    const messages = {
-      sending: 'Отправка...',
-      success: 'Сообщение успешно отправлено. Спасибо!',
-      error: 'Не удалось отправить сообщение. Попробуйте позже.',
-      rateLimit:
-        'Вы отправили слишком много обращений. Пожалуйста, подождите и попробуйте позже.',
-      messageRequired: 'Введите сообщение.',
-      contactTooLong: 'Контакт не должен превышать 254 символа.',
-    };
+        const messages = {
+            sending: form.dataset.sending,
+            success: form.dataset.success,
+            error: form.dataset.error,
+            rateLimit: form.dataset.rateLimit,
+            countdown: form.dataset.countdown,
+            countdownUnit: form.dataset.countdownUnit,
+            messageRequired: form.dataset.messageRequired,
+            messageTooLong: form.dataset.messageTooLong,
+            contactTooLong: form.dataset.contactTooLong,
+            contactInvalid: form.dataset.contactInvalid,
+            submit: form.dataset.submit,
+        };
 
-    let isSending = false;
-    let retryUntil = 0;
-    let retryTimer = null;
-    let isRateLimited = false;
+        const numberLocale = form.dataset.numberLocale;
 
-    function updateCounter() {
-      counter.textContent =
-        `${messageInput.value.length.toLocaleString('ru-RU')} / ${MAX_MESSAGE_LENGTH.toLocaleString('ru-RU')}`;
-    }
+        let isSending = false;
+        let retryUntil = 0;
+        let retryTimer = null;
+        let isRateLimited = false;
 
-    function updateButton() {
-      submitButton.disabled =
-        isSending ||
-        !messageInput.value.trim() ||
-        Date.now() < retryUntil;
-    }
-
-    function showStatus(message, type) {
-      statusElement.textContent = message;
-      statusElement.className = `form-status ${type}`;
-    }
-
-    function clearStatus() {
-      statusElement.textContent = '';
-      statusElement.className = 'form-status';
-    }
-
-    messageInput.addEventListener('input', () => {
-      updateCounter();
-      updateButton();
-
-      if (!isRateLimited) {
-        clearStatus();
-      }
-    });
-
-    contactInput.addEventListener('input', () => {
-      if (!isRateLimited) {
-        clearStatus();
-      }
-    });
-
-    function startRetryCountdown(seconds) {
-      retryUntil = Date.now() + seconds * 1000;
-      isRateLimited = true;
-      messageInput.disabled = true;
-
-      if (retryTimer) {
-        clearInterval(retryTimer);
-      }
-
-      const updateCountdown = () => {
-        const remaining = Math.max(
-          0,
-          Math.ceil((retryUntil - Date.now()) / 1000)
-        );
-
-        if (remaining > 0) {
-          showStatus(
-            `${messages.rateLimit} Повторите через ${remaining} сек.`,
-            'error'
-          );
-        } else {
-          clearInterval(retryTimer);
-          retryTimer = null;
-          retryUntil = 0;
-          isRateLimited = false;
-          messageInput.disabled = false;
-          clearStatus();
+        function updateCounter() {
+            counter.textContent =
+            `${messageInput.value.length.toLocaleString(numberLocale)} / ${MAX_MESSAGE_LENGTH.toLocaleString(numberLocale)}`;
         }
 
-        updateButton();
-      };
+        function updateButton() {
+            submitButton.disabled =
+            isSending ||
+            !messageInput.value.trim() ||
+            Date.now() < retryUntil;
+        }
 
-      updateCountdown();
-      retryTimer = setInterval(updateCountdown, 1000);
-    }
+        function showStatus(message, type) {
+            statusElement.textContent = message;
+            statusElement.className = `form-status ${type}`;
+        }
 
-    form.addEventListener('submit', async (event) => {
-      event.preventDefault();
+        function clearStatus() {
+            statusElement.textContent = '';
+            statusElement.className = 'form-status';
+        }
 
-      if (isSending || Date.now() < retryUntil) {
-        return;
-      }
+        messageInput.addEventListener('input', () => {
+            updateCounter();
+            updateButton();
 
-      const message = messageInput.value.trim();
-      const contact = contactInput.value.trim();
-      const website = websiteInput.value.trim();
-
-      if (!message) {
-        showStatus(messages.messageRequired, 'error');
-        updateButton();
-        return;
-      }
-
-      if (message.length > MAX_MESSAGE_LENGTH) {
-        showStatus('Сообщение не должно превышать 10 000 символов.', 'error');
-        return;
-      }
-
-      if (contact.length > 254) {
-        showStatus(messages.contactTooLong, 'error');
-        return;
-      }
-
-      if (/[\r\n]/.test(contact)) {
-        showStatus(messages.error, 'error');
-        return;
-      }
-
-      isSending = true;
-      submitButton.querySelector('span').textContent = messages.sending;
-      updateButton();
-      clearStatus();
-
-      try {
-        const response = await fetch('/api/feedback', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            message,
-            contact,
-            website,
-          }),
+            if (!isRateLimited) {
+            clearStatus();
+            }
         });
 
-        let result = null;
+        contactInput.addEventListener('input', () => {
+            if (!isRateLimited) {
+            clearStatus();
+            }
+        });
 
-        try {
-          result = await response.json();
-        } catch (e) {
-          result = null;
+        function startRetryCountdown(seconds) {
+            retryUntil = Date.now() + seconds * 1000;
+            isRateLimited = true;
+            messageInput.disabled = true;
+
+            if (retryTimer) {
+            clearInterval(retryTimer);
+            }
+
+            const updateCountdown = () => {
+            const remaining = Math.max(
+                0,
+                Math.ceil((retryUntil - Date.now()) / 1000)
+            );
+
+            if (remaining > 0) {
+                showStatus(
+                `${messages.rateLimit} ${messages.countdown} ${remaining} ${messages.countdownUnit}`,
+                'error'
+                );
+            } else {
+                clearInterval(retryTimer);
+                retryTimer = null;
+                retryUntil = 0;
+                isRateLimited = false;
+                messageInput.disabled = false;
+                clearStatus();
+            }
+
+            updateButton();
+            };
+
+            updateCountdown();
+            retryTimer = setInterval(updateCountdown, 1000);
         }
 
-        if (response.status === 429) {
-          const retryAfter = Number(response.headers.get('Retry-After'));
-          const seconds =
-            Number.isFinite(retryAfter) && retryAfter > 0
-              ? Math.min(retryAfter, 3600)
-              : 60;
+        form.addEventListener('submit', async (event) => {
+            event.preventDefault();
 
-          startRetryCountdown(seconds);
-          return;
-        }
+            if (isSending || Date.now() < retryUntil) {
+            return;
+            }
 
-        if (!response.ok || !result || !result.success) {
-          throw new Error('Request failed');
-        }
+            const message = messageInput.value.trim();
+            const contact = contactInput.value.trim();
+            const website = websiteInput.value.trim();
 
-        form.reset();
+            if (!message) {
+            showStatus(messages.messageRequired, 'error');
+            updateButton();
+            return;
+            }
+
+            if (message.length > MAX_MESSAGE_LENGTH) {
+            showStatus(messages.messageTooLong, 'error');
+            return;
+            }
+
+            if (contact.length > 254) {
+            showStatus(messages.contactTooLong, 'error');
+            return;
+            }
+
+            if (/[\r\n]/.test(contact)) {
+            showStatus(messages.contactInvalid, 'error');
+            return;
+            }
+
+            isSending = true;
+            submitButton.querySelector('span').textContent = messages.sending;
+            updateButton();
+            clearStatus();
+
+            try {
+            const response = await fetch('/api/feedback', {
+                method: 'POST',
+                credentials: 'same-origin',
+                headers: {
+                'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                message,
+                contact,
+                website,
+                }),
+            });
+
+            let result = null;
+
+            try {
+                result = await response.json();
+            } catch (e) {
+                result = null;
+            }
+
+            if (response.status === 429) {
+                const retryAfter = Number(response.headers.get('Retry-After'));
+                const seconds =
+                Number.isFinite(retryAfter) && retryAfter > 0
+                    ? Math.min(retryAfter, 3600)
+                    : 60;
+
+                startRetryCountdown(seconds);
+                return;
+            }
+
+            if (!response.ok || !result || !result.success) {
+                throw new Error('Request failed');
+            }
+
+            form.reset();
+            updateCounter();
+            showStatus(messages.success, 'success');
+            } catch (e) {
+            showStatus(messages.error, 'error');
+            } finally {
+            isSending = false;
+            submitButton.querySelector('span').textContent = messages.submit;
+            updateButton();
+            }
+        });
+
         updateCounter();
-        showStatus(messages.success, 'success');
-      } catch (e) {
-        showStatus(messages.error, 'error');
-      } finally {
-        isSending = false;
-        submitButton.querySelector('span').textContent = 'Отправить сообщение';
         updateButton();
-      }
-    });
-
-    updateCounter();
-    updateButton();
-  })();
+      })();
     </script>
   </body>
 </html>
