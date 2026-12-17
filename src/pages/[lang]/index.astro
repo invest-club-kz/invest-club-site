@@ -805,7 +805,10 @@ const categories = [
         <div class="categories-inner">
 
           {categories.map((category) => (
-            <a href="#contact" class="category-card">
+            <a
+                href={category.icon === 'calculator' ? `/${translations.lang}/calc/` : '#contact'}
+                class="category-card"
+            >
 
               <div class="category-icon">
 
