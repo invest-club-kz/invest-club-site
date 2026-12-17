@@ -188,63 +188,7 @@ const calc = translations.calc;
               </div>
             </article>
 
-            <!-- 2. Financial plan calculator -->
-            <article class="calculator-card">
-              <div class="calculator-card-header">
-                <div class="calculator-icon">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="100%"
-                    height="100%"
-                    viewBox="-1 1 58 58"
-                    fill="none"
-                    color="#c79c40"
-                    style="display: block; margin: auto;"
-                  >
-                    <g
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="1.7"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <circle cx="27.5" cy="30.5" r="14.5"/>
-                      <circle cx="27.5" cy="30.5" r="10"/>
-                      <line x1="27.5" y1="13.5" x2="27.5" y2="20.5"/>
-                      <line x1="27.5" y1="40.5" x2="27.5" y2="47.5"/>
-                      <line x1="10.5" y1="30.5" x2="17.5" y2="30.5"/>
-                      <line x1="37.5" y1="30.5" x2="44.5" y2="30.5"/>
-                      <circle cx="27.5" cy="30.5" r="5.5"/>
-                      <path d="M28.9 28.7 C28.6 28.1 28.1 27.8 27.5 27.8 C26.6 27.8 26 28.3 26 29 C26 29.7 26.6 30.1 27.5 30.4 C28.4 30.7 29 31.1 29 31.9 C29 32.6 28.3 33.2 27.5 33.2 C26.8 33.2 26.2 32.8 26 32.2"/>
-                      <line x1="27.5" y1="26.5" x2="27.5" y2="27.8"/>
-                      <line x1="27.5" y1="33.2" x2="27.5" y2="34.5"/>
-                      <line x1="31.4" y1="26.6" x2="43.5" y2="14.5"/>
-                      <polygon points="39.5,18.5 39.5,13.5 43.5,11 43.5,14.5"/>
-                      <polygon points="39.5,18.5 44.5,18.5 47,14.5 43.5,14.5"/>
-                    </g>
-                  </svg>
-                </div>
-
-                <div class="calculator-title">
-                  <span>{calc.calculators[1].title1 || '\u00A0'}</span>
-                  <span>{calc.calculators[1].title2 || '\u00A0'}</span>
-                </div>
-              </div>
-
-              <p class="calculator-subtitle">{calc.calculators[1].subtitle}</p>
-
-              <ul class="calculator-features">
-                {calc.calculators[1].features.map((feature) => (
-                  <li>{feature}</li>
-                ))}
-              </ul>
-
-              <div class="calculator-card-action">
-                <button class="calculator-button" type="button" disabled>{calc.status}</button>
-              </div>
-            </article>
-
-            <!-- 3. Pension annuity comparison -->
+            <!-- 2. Pension annuity comparison -->
             <article class="calculator-card">
               <div class="calculator-card-header">
                 <div class="calculator-icon">
@@ -300,6 +244,63 @@ const calc = translations.calc;
                 <button class="calculator-button" type="button" disabled>{calc.status}</button>
               </div>
             </article>
+
+            <!-- 3. Financial plan calculator -->
+            <article class="calculator-card">
+              <div class="calculator-card-header">
+                <div class="calculator-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="-1 1 58 58"
+                    fill="none"
+                    color="#c79c40"
+                    style="display: block; margin: auto;"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <circle cx="27.5" cy="30.5" r="14.5"/>
+                      <circle cx="27.5" cy="30.5" r="10"/>
+                      <line x1="27.5" y1="13.5" x2="27.5" y2="20.5"/>
+                      <line x1="27.5" y1="40.5" x2="27.5" y2="47.5"/>
+                      <line x1="10.5" y1="30.5" x2="17.5" y2="30.5"/>
+                      <line x1="37.5" y1="30.5" x2="44.5" y2="30.5"/>
+                      <circle cx="27.5" cy="30.5" r="5.5"/>
+                      <path d="M28.9 28.7 C28.6 28.1 28.1 27.8 27.5 27.8 C26.6 27.8 26 28.3 26 29 C26 29.7 26.6 30.1 27.5 30.4 C28.4 30.7 29 31.1 29 31.9 C29 32.6 28.3 33.2 27.5 33.2 C26.8 33.2 26.2 32.8 26 32.2"/>
+                      <line x1="27.5" y1="26.5" x2="27.5" y2="27.8"/>
+                      <line x1="27.5" y1="33.2" x2="27.5" y2="34.5"/>
+                      <line x1="31.4" y1="26.6" x2="43.5" y2="14.5"/>
+                      <polygon points="39.5,18.5 39.5,13.5 43.5,11 43.5,14.5"/>
+                      <polygon points="39.5,18.5 44.5,18.5 47,14.5 43.5,14.5"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="calculator-title">
+                  <span>{calc.calculators[1].title1 || '\u00A0'}</span>
+                  <span>{calc.calculators[1].title2 || '\u00A0'}</span>
+                </div>
+              </div>
+
+              <p class="calculator-subtitle">{calc.calculators[1].subtitle}</p>
+
+              <ul class="calculator-features">
+                {calc.calculators[1].features.map((feature) => (
+                  <li>{feature}</li>
+                ))}
+              </ul>
+
+              <div class="calculator-card-action">
+                <button class="calculator-button" type="button" disabled>{calc.status}</button>
+              </div>
+            </article>
+
 
             <!-- 4. KASE index calculator -->
             <article class="calculator-card">
@@ -710,7 +711,7 @@ const calc = translations.calc;
   }
 
   .hero p {
-    max-width: 400px;
+    max-width: 500px;
     margin: 0 auto;
     color: #10243d;
     font-size: 18px;
