@@ -1,0 +1,1251 @@
+
+---
+export function getStaticPaths() {
+  return [
+    {
+      params: { lang: 'ru' },
+    },
+  ];
+}
+---
+
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#10243d" />
+    <title>Финансовые калькуляторы | Invest Club KZ</title>
+  </head>
+
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="header-inner">
+          <a class="logo" href="/ru/" aria-label="Invest Club KZ — главная">
+            <img src="/images/logo/logo-gold-2.svg" alt="Invest Club KZ" />
+          </a>
+
+          <nav class="navigation" aria-label="Основная навигация">
+            <a class="nav-link" href="/ru/investments/" aria-label="Инвестиции" title="Инвестиции">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 20h18" />
+                <path d="M5 17v-4" />
+                <path d="M9 17V9" />
+                <path d="M13 17v-6" />
+                <path d="M17 17V5" />
+                <path d="m4 10 5-4 4 2 7-6" />
+                <path d="M16 2h4v4" />
+              </svg>
+            </a>
+
+            <a class="nav-link" href="/ru/knowledge/" aria-label="База знаний" title="База знаний">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 7v14" />
+                <path d="M3 18V5a2 2 0 0 1 2-2h3a4 4 0 0 1 4 4 4 4 0 0 1 4-4h3a2 2 0 0 1 2 2v13" />
+                <path d="M3 18a3 3 0 0 1 3-3h2a4 4 0 0 1 4 4" />
+                <path d="M21 18a3 3 0 0 0-3-3h-2a4 4 0 0 0-4 4" />
+              </svg>
+            </a>
+
+            <a class="nav-link" href="/ru/research/" aria-label="Исследования" title="Исследования">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="m20 20-4-4" />
+              </svg>
+            </a>
+
+            <a class="nav-link nav-home" href="/ru/" aria-label="На главную" title="На главную">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m3 10 9-7 9 7" />
+                <path d="M5 9v12h14V9" />
+                <path d="M9 21v-7h6v7" />
+              </svg>
+            </a>
+          </nav>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-inner">
+            <h1>Финансовые калькуляторы</h1>
+            <p>
+              Практические инструменты для расчётов,<br />
+              сравнения финансовых решений<br />
+              и планирования капитала в Казахстане.
+            </p>
+          </div>
+        </section>
+
+        <section class="calculators">
+          <div class="calculators-inner">
+
+            <!-- 1. Пенсионный калькулятор -->
+            <article class="calculator-card">
+              <div class="calculator-card-header">
+                
+                <div class="calculator-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="0 0 58 58"
+                    fill="none"
+                    color="#c79c40"
+                    style="display: block; margin: auto;"
+                  >
+                    <g
+                      transform="translate(3, 2) scale(0.86)"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <!-- Голова пожилого человека -->
+                      <path d="M12 20 C12 11 18 6 26 6 C34 6 39 12 39 20"/>
+                      <path d="M12 18 C8 19 8 25 12 27"/>
+                      <path d="M39 18 C43 19 43 25 39 27"/>
+                      <path d="M12 22 C12 32 18 38 26 38 C34 38 39 31 39 22"/>
+
+                      <!-- Волосы -->
+                      <path d="M12 19 L16 13 L20 15 L24 11 L29 14 L34 12 L39 19"/>
+
+                      <!-- Очки -->
+                      <circle cx="20" cy="24" r="4"/>
+                      <circle cx="32" cy="24" r="4"/>
+                      <path d="M24 24 H28 M16 23 L12 22 M36 23 L40 22"/>
+
+                      <!-- Плечи -->
+                      <path d="M8 53 V49 C8 43 14 39 21 37"/>
+                      <path d="M31 37 C35 38 38 40 40 43"/>
+
+                      <!-- Стопка монет -->
+                      <path d="M37 42 C37 39 52 39 52 42 C52 45 37 45 37 42 Z"/>
+                      <path d="M37 42 V47 C37 50 52 50 52 47 V42"/>
+                      <path d="M37 47 V52 C37 55 52 55 52 52 V47"/>
+
+                      <!-- Монета с тенге -->
+                      <circle cx="44" cy="32" r="7"/>
+                      <path d="M41 30 H47 M44 30 V35 M41 33 H47"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="calculator-title">
+                  <span>Пенсионный калькулятор:</span>
+                  <span>ЕНПФ + капитал</span>
+                </div>
+              </div>
+
+              <p class="calculator-subtitle">
+                Узнайте, сколько инвестировать каждый месяц, чтобы получать желаемый доход на пенсии
+              </p>
+
+              <ul class="calculator-features">
+                <li>Учитывает ваши накопления в ЕНПФ и прогнозирует их рост до пенсионного возраста</li>
+                <li>Учитывает выплаты по пенсионному аннуитету, если он оформлен</li>
+                <li>Определяет размер дополнительного капитала для достижения желаемого дохода</li>
+                <li>Рассчитывает сумму ежемесячных инвестиций по выбранной стратегии</li>
+              </ul>
+
+              <div class="calculator-card-action">
+                <button class="calculator-button" type="button" disabled>В РАЗРАБОТКЕ</button>
+              </div>
+            </article>
+
+            <!-- 2. Калькулятор финансового плана -->
+            <article class="calculator-card">
+              <div class="calculator-card-header">
+
+                <div class="calculator-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="-1 1 58 58"
+                    fill="none"
+                    color="#c79c40"
+                    style="display: block; margin: auto;"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <!-- Внешнее и среднее кольца мишени -->
+                      <circle cx="27.5" cy="30.5" r="14.5"/>
+                      <circle cx="27.5" cy="30.5" r="10"/>
+
+                      <!-- Перекрестие мишени -->
+                      <line x1="27.5" y1="13.5" x2="27.5" y2="20.5"/>
+                      <line x1="27.5" y1="40.5" x2="27.5" y2="47.5"/>
+                      <line x1="10.5" y1="30.5" x2="17.5" y2="30.5"/>
+                      <line x1="37.5" y1="30.5" x2="44.5" y2="30.5"/>
+
+                      <!-- Центральный круг с символом валюты -->
+                      <circle cx="27.5" cy="30.5" r="5.5"/>
+                      <path d="M28.9 28.7 C28.6 28.1 28.1 27.8 27.5 27.8 C26.6 27.8 26 28.3 26 29 C26 29.7 26.6 30.1 27.5 30.4 C28.4 30.7 29 31.1 29 31.9 C29 32.6 28.3 33.2 27.5 33.2 C26.8 33.2 26.2 32.8 26 32.2"/>
+                      <line x1="27.5" y1="26.5" x2="27.5" y2="27.8"/>
+                      <line x1="27.5" y1="33.2" x2="27.5" y2="34.5"/>
+
+                      <!-- Древко стрелы -->
+                      <line x1="31.4" y1="26.6" x2="43.5" y2="14.5"/>
+
+                      <!-- Оперение стрелы -->
+                      <polygon points="39.5,18.5 39.5,13.5 43.5,11 43.5,14.5"/>
+                      <polygon points="39.5,18.5 44.5,18.5 47,14.5 43.5,14.5"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="calculator-title">
+                  <span>Калькулятор</span>
+                  <span>Финансового плана</span>
+                </div>
+              </div>
+
+              <p class="calculator-subtitle">
+                Сколько накопить и инвестировать для достижения желаемого пассивного дохода к выбранному возрасту
+              </p>
+
+              <ul class="calculator-features">
+                <li>Расчёт необходимого капитала и ежемесячных инвестиций с учётом инфляции.</li>
+                <li>Выбор классических инвестиционных стратегий на основе их исторической реальной доходности.</li>
+                <li>Возможность указать собственную предполагаемую доходность инвестиций.</li>
+                <li>Расчёт в текущих ценах для наглядной оценки будущего капитала и пассивного дохода.</li>
+              </ul>
+
+              <div class="calculator-card-action">
+                <button class="calculator-button" type="button" disabled>В РАЗРАБОТКЕ</button>
+              </div>
+            </article>
+
+            <!-- 3. Пенсионный аннуитет или ЕНПФ/УИП -->
+            <article class="calculator-card">
+              <div class="calculator-card-header">
+
+                <div class="calculator-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="0 0 58 58"
+                    fill="none"
+                    color="#c79c40"
+                    style="display:block; margin:auto;"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <!-- Основание весов -->
+                      <path d="M20 47 H38 C38 44.5 35 43.5 32 43.5 H26 C23 43.5 20 44.5 20 47 Z"/>
+
+                      <!-- Центральная стойка -->
+                      <line x1="29" y1="13" x2="29" y2="43.5"/>
+
+                      <!-- Центральное кольцо -->
+                      <circle cx="29" cy="18" r="2.2"/>
+
+                      <!-- Наклонённое коромысло -->
+                      <line x1="14" y1="22" x2="44" y2="16"/>
+
+                      <!-- Левая чаша без подвесов -->
+                      <path d="M8 36 H20 C20 39.5 17.5 41 14 41 C10.5 41 8 39.5 8 36 Z"/>
+
+                      <!-- Знак процента, приподнят -->
+                      <g transform="translate(0 -3)">
+                        <circle cx="11.5" cy="29" r="1.25"/>
+                        <circle cx="16.5" cy="34" r="1.25"/>
+                        <line x1="11" y1="34.5" x2="17" y2="28.5" stroke-width="1.7"/>
+                      </g>
+
+                      <!-- Правая чаша без подвесов -->
+                      <path d="M38 30 H50 C50 33.5 47.5 35 44 35 C40.5 35 38 33.5 38 30 Z"/>
+
+                      <!-- Знак тенге, приподнят -->
+                      <g transform="translate(0 -3)">
+                        <path
+                          d="M40.5 23 H47.5
+                            M40.5 25.5 H47.5
+                            M44 25.5 V29"
+                          stroke-width="1.8"
+                        />
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="calculator-title">
+                  <span>Пенсионный аннуитет</span>
+                  <span>или ЕНПФ/УИП</span>
+                </div>
+              </div>
+
+              <p class="calculator-subtitle">
+                Сравните, какой доход на пенсии может дать каждый из вариантов
+              </p>
+
+              <ul class="calculator-features">
+                <li>Рассчитывает предполагаемые выплаты по пенсионному аннуитету и при сохранении накоплений в ЕНПФ или УИП</li>
+                <li>Показывает, как меняются предполагаемые выплаты с возрастом, в сегодняшних ценах с учётом инфляции</li>
+                <li>Помогает сравнить оба варианта до заключения договора со страховой компанией</li>
+              </ul>
+
+              <div class="calculator-card-action">
+                <button class="calculator-button" type="button" disabled>В РАЗРАБОТКЕ</button>
+              </div>
+            </article>
+
+            <!-- 4. Калькулятор инвестиций по индексу KASE -->
+            <article class="calculator-card">
+              <div class="calculator-card-header">
+
+                <div class="calculator-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="-1 -2 58 58"
+                    color="#c79c40"
+                    aria-hidden="true"
+                    style="display:block; margin:auto;"
+                  >
+                    <defs>
+                      <!-- Просвет между стрелкой и свечами -->
+                      <mask
+                        id="arrowGap"
+                        maskUnits="userSpaceOnUse"
+                        x="-7.2"
+                        y="-7.2"
+                        width="46.4"
+                        height="46.4"
+                      >
+                        <rect
+                          x="-7.2"
+                          y="-7.2"
+                          width="46.4"
+                          height="46.4"
+                          fill="#fff"
+                        />
+                        <path
+                          d="M1 19.5L10.7 13.3L19.1 18.4L31 7.6"
+                          fill="none"
+                          stroke="#000"
+                          stroke-width="4"
+                        />
+                      </mask>
+                    </defs>
+
+                    <!-- Общая трансформация -->
+                    <g transform="translate(7.375 9) scale(1.25)">
+
+                      <!-- Свечи и тени с маской -->
+                      <g mask="url(#arrowGap)">
+
+                        <!-- Закрашенные свечи -->
+                        <path
+                          fill="currentColor"
+                          d="M3.6 6h3.4v15.7H3.6zM13.5 5.6h3.4v13.7h-3.4zM23.3 8.2h3.4v12.3h-3.4z"
+                        />
+
+                        <!-- Полые свечи -->
+                        <path
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.1"
+                          d="M9.1 10.9h2.3v7.3H9.1zM18.9 14h2.3v10.7h-2.3z"
+                        />
+
+                        <!-- Тени свечей -->
+                        <path
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.2"
+                          d="M5.3 4.4V6M5.3 21.7v1.7M10.25 7.3v3.1M10.25 18.7v1.3M15.2 3.6v2M15.2 19.3v.7M20.05 12.2v1.3M20.05 25.2v3.2M25 5.4v2.8M25 20.5v1.3"
+                        />
+
+                      </g>
+
+                      <!-- Стрелка роста -->
+                      <path
+                        d="M1 19.5L10.7 13.3L19.1 18.4L31 7.6M27 7.1L31 7.6L30.5 11.6"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+
+                    </g>
+                  </svg>
+                </div>
+                <div class="calculator-title">
+                  <span>Калькулятор инвестиций</span>
+                  <span>по индексу KASE</span>
+                </div>
+              </div>
+
+              <p class="calculator-subtitle">
+                Рассчитайте, какие акции и в каком количестве необходимо купить для следования индексной стратегии на рынке Казахстана.
+              </p>
+
+              <ul class="calculator-features">
+                <li>Расчёт количества акций на заданную сумму по структуре индекса KASE.</li>
+                <li>Возможность добавлять и исключать акции по своему усмотрению.</li>
+                <li>Настройка максимальной доли одной компании в портфеле.</li>
+                <li>Системный подход к инвестициям без необходимости искать «лучшие» акции.</li>
+              </ul>
+
+              <div class="calculator-card-action">
+                <button class="calculator-button" type="button" disabled>В РАЗРАБОТКЕ</button>
+              </div>
+            </article>
+
+            <!-- 5. Депозитный калькулятор -->
+            <article class="calculator-card">
+              <div class="calculator-card-header">
+
+                <div class="calculator-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="0 -1 58 58"
+                    fill="none"
+                    color="#c79c40"
+                    style="display: block; margin: auto;"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <!-- Внешний корпус сейфа -->
+                      <rect x="12" y="11" width="34" height="33" rx="3"/>
+
+                      <!-- Ножки сейфа -->
+                      <path d="M16 44 V46.5 C16 47.1 16.4 47.5 17 47.5 H19.5 C20.1 47.5 20.5 47.1 20.5 46.5 V44"/>
+                      <path d="M37.5 44 V46.5 C37.5 47.1 37.9 47.5 38.5 47.5 H41 C41.6 47.5 42 47.1 42 46.5 V44"/>
+
+                      <!-- Внутренняя рамка дверцы -->
+                      <rect x="15.5" y="14.5" width="27" height="26" rx="1.5"/>
+
+                      <!-- Дверные петли слева -->
+                      <rect x="14.3" y="18.5" width="2.4" height="5" rx="0.8"/>
+                      <rect x="14.3" y="31.5" width="2.4" height="5" rx="0.8"/>
+
+                      <!-- Кодовый замок (колесо-лимб) -->
+                      <circle cx="24" cy="27.5" r="5.5"/>
+                      <circle cx="24" cy="27.5" r="2.2"/>
+
+                      <!-- Насечки на лимбе -->
+                      <line x1="24" y1="22" x2="24" y2="23.5"/>
+                      <line x1="24" y1="31.5" x2="24" y2="33"/>
+                      <line x1="18.5" y1="27.5" x2="20" y2="27.5"/>
+                      <line x1="28" y1="27.5" x2="29.5" y2="27.5"/>
+                      <line x1="20.1" y1="23.6" x2="21.2" y2="24.7"/>
+                      <line x1="26.8" y1="30.3" x2="27.9" y2="31.4"/>
+                      <line x1="27.9" y1="23.6" x2="26.8" y2="24.7"/>
+                      <line x1="21.2" y1="30.3" x2="20.1" y2="31.4"/>
+
+                      <!-- Электронный дисплей справа -->
+                      <rect x="33" y="22" width="6.5" height="3" rx="0.6"/>
+
+                      <!-- Кнопки клавиатуры (3x3 точки) -->
+                      <g fill="currentColor" stroke="none">
+                        <circle cx="33.8" cy="27.5" r="0.75"/>
+                        <circle cx="36.25" cy="27.5" r="0.75"/>
+                        <circle cx="38.7" cy="27.5" r="0.75"/>
+
+                        <circle cx="33.8" cy="30" r="0.75"/>
+                        <circle cx="36.25" cy="30" r="0.75"/>
+                        <circle cx="38.7" cy="30" r="0.75"/>
+
+                        <circle cx="33.8" cy="32.5" r="0.75"/>
+                        <circle cx="36.25" cy="32.5" r="0.75"/>
+                        <circle cx="38.7" cy="32.5" r="0.75"/>
+                      </g>
+                    </g>
+                  </svg>
+                </div>
+
+                <div class="calculator-title">
+                  <span aria-hidden="true">&nbsp;</span>
+                  <span>Депозитный калькулятор</span>
+                </div>
+              </div>
+
+              <p class="calculator-subtitle">
+                Рассчитайте, какую часть процентного дохода можно снимать с депозита, сохраняя покупательную способность первоначальных вложений.
+              </p>
+
+              <ul class="calculator-features">
+                <li>Учёт официальной инфляции для сохранения реальной стоимости вклада.</li>
+                <li>Определение суммы процентов, доступной для снятия без обесценивания капитала.</li>
+                <li>Расчёт реальной доходности депозита.</li>
+              </ul>
+
+              <div class="calculator-card-action">
+                <button class="calculator-button" type="button" disabled>В РАЗРАБОТКЕ</button>
+              </div>
+            </article>
+
+            <!-- 6. Кредитный калькулятор -->
+            <article class="calculator-card">
+              <div class="calculator-card-header">
+
+                <div class="calculator-icon">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="100%"
+                    height="100%"
+                    viewBox="-1 -1 58 58"
+                    fill="none"
+                    color="#c79c40"
+                    style="display: block; margin: auto;"
+                  >
+                    <g
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <!-- 1. Калькулятор слева -->
+                      <rect x="10" y="10" width="20" height="37" rx="3"/>
+                      <rect x="12.8" y="13" width="14.4" height="6.8" rx="1.2"/>
+
+                      <!-- Знак % на экране -->
+                      <circle cx="22.8" cy="15.2" r="0.85" fill="currentColor" stroke="none"/>
+                      <circle cx="25.2" cy="17.6" r="0.85" fill="currentColor" stroke="none"/>
+                      <line x1="22.6" y1="17.8" x2="25.4" y2="15" stroke-width="1.25"/>
+
+                      <!-- Кнопки калькулятора -->
+                      <rect x="12.8" y="23" width="3.2" height="2.7" rx="0.6"/>
+                      <rect x="18.4" y="23" width="3.2" height="2.7" rx="0.6"/>
+                      <rect x="24" y="23" width="3.2" height="2.7" rx="0.6"/>
+
+                      <rect x="12.8" y="28" width="3.2" height="2.7" rx="0.6"/>
+                      <rect x="18.4" y="28" width="3.2" height="2.7" rx="0.6"/>
+                      <rect x="24" y="28" width="3.2" height="2.7" rx="0.6"/>
+
+                      <rect x="12.8" y="33" width="3.2" height="2.7" rx="0.6"/>
+                      <rect x="18.4" y="33" width="3.2" height="2.7" rx="0.6"/>
+                      <rect x="24" y="33" width="3.2" height="2.7" rx="0.6"/>
+
+                      <!-- 2. Знак % над монетами -->
+                      <circle cx="40.5" cy="24.5" r="1.15"/>
+                      <circle cx="44.2" cy="28.3" r="1.15"/>
+                      <line x1="40.3" y1="28.5" x2="44.4" y2="24.3" stroke-width="1.4"/>
+
+                      <!-- 3. Левая стопка (3 монеты, центр x = 35.2) -->
+
+                      <!-- Нижняя монета левой стопки -->
+                      <path d="M31.2 44.2 V46.2 C31.2 47.2 33 48 35.2 48 C37.4 48 39.2 47.2 39.2 46.2 V44.2"/>
+                      <ellipse cx="35.2" cy="44.2" rx="4" ry="1.6"/>
+
+                      <!-- Средняя монета левой стопки -->
+                      <path d="M31.2 41.2 V43.2 C31.2 44.2 33 45 35.2 45 C37.4 45 39.2 44.2 39.2 43.2 V41.2"/>
+                      <ellipse cx="35.2" cy="41.2" rx="4" ry="1.6"/>
+
+                      <!-- Верхняя монета левой стопки -->
+                      <path d="M31.2 38.2 V40.2 C31.2 41.2 33 42 35.2 42 C37.4 42 39.2 41.2 39.2 40.2 V38.2"/>
+                      <ellipse cx="35.2" cy="38.2" rx="4" ry="1.6"/>
+
+                      <!-- 4. Правая стопка (2 монеты, центр x = 44.2) -->
+
+                      <!-- Нижняя монета правой стопки -->
+                      <path d="M40.2 44.2 V46.2 C40.2 47.2 42 48 44.2 48 C46.4 48 48.2 47.2 48.2 46.2 V44.2"/>
+                      <ellipse cx="44.2" cy="44.2" rx="4" ry="1.6"/>
+
+                      <!-- Верхняя монета правой стопки -->
+                      <path d="M40.2 41.2 V43.2 C40.2 44.2 42 45 44.2 45 C46.4 45 48.2 44.2 48.2 43.2 V41.2"/>
+                      <ellipse cx="44.2" cy="41.2" rx="4" ry="1.6"/>
+                    </g>
+                  </svg>
+                </div>
+                <div class="calculator-title">
+                  <span aria-hidden="true">&nbsp;</span>
+                  <span>Кредитный калькулятор</span>
+                </div>
+              </div>
+
+              <p class="calculator-subtitle">
+                Три инструмента для расчёта кредитных платежей и оценки фактической стоимости кредита.
+              </p>
+
+              <ul class="calculator-features">
+                <li>Платёж: ежемесячная сумма по размеру кредита, ставке и сроку</li>
+                <li>Ипотека с депозитом: реальная ставка с учётом платежа и залогового депозита</li>
+                <li>Ваш график: реальная ставка по фактическим платежам из графика банка</li>
+                <li>Сравните результат со ставкой в предложении банка и оцените, сколько стоит кредит на самом деле.</li>
+              </ul>
+
+              <div class="calculator-card-action">
+                <button class="calculator-button" type="button" disabled>В РАЗРАБОТКЕ</button>
+              </div>
+            </article>
+
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="contact">
+        <div class="footer-inner">
+
+          <div class="footer-info">
+            <a href="/ru/" class="footer-brand">INVEST-CLUB.KZ</a>
+
+            <p class="disclaimer">
+              Дисклеймер: материалы сайта носят информационно-образовательный характер и не являются индивидуальной инвестиционной рекомендацией.
+            </p>
+          </div>
+
+          <div class="footer-actions">
+
+            <div class="social-links">
+
+              <a
+                href="https://www.youtube.com/@Invest_Club_KZ"
+                aria-label="YouTube"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="5" width="18" height="14" rx="4" />
+                  <path d="m10 9 5 3-5 3z" />
+                </svg>
+              </a>
+
+              <a
+                href="https://t.me/invest_club_kz"
+                aria-label="Telegram"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m22 2-7 20-4-9-9-4Z" />
+                  <path d="M22 2 11 13" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.threads.com/@invest_club_kz"
+                aria-label="Threads"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 21c-5.2 0-8-3.5-8-9s2.8-9 8-9c4.5 0 7.5 2.5 8 7" />
+                  <path d="M8 11c1.2-2.1 4.8-2.4 7.2-.9 2.3 1.4 2.6 4.5.8 6.2-1.6 1.5-5.1 1.5-6.2-.4-.9-1.5-.1-3.6 2.3-3.8 3.3-.3 5.7 1.3 6.2 4" />
+                </svg>
+              </a>
+
+              <a
+                href="https://www.instagram.com/invest_club_kz"
+                aria-label="Instagram"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <path d="M17.5 6.5h.01" />
+                </svg>
+              </a>
+
+            </div>
+
+            <a href="/ru/feedback/" class="contact-button">
+              Обратная связь
+            </a>
+
+          </div>
+
+        </div>
+      </footer>
+
+    </div>
+  </body>
+</html>
+
+
+<style>
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body {
+    margin: 0;
+    min-height: 100%;
+  }
+
+  body {
+    font-family: 'Manrope', Arial, sans-serif;
+    color: #10243d;
+    background: #f2f6ff;
+  }
+
+  .page {
+    min-height: 100vh;
+  }
+
+  .header {
+    width: 100%;
+    background: #10243d;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+  }
+
+  .header-inner {
+    width: calc(100% - 64px);
+    max-width: 916px;
+    min-height: 90px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .logo img {
+    display: block;
+    width: auto;
+    height: 58px;
+  }
+
+  .navigation {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .nav-link {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2.2px solid #c79c40;
+    border-radius: 6px;
+    color: #c79c40;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .nav-link svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .nav-link:hover {
+    background: #c79c40;
+    color: #10243d;
+  }
+
+  .hero {
+    width: 100%;
+    padding: 25px 0 0px;;
+    background: #f2f6ff;
+  }
+
+  .hero-inner {
+    width: calc(100% - 64px);
+    max-width: 500px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .hero h1 {
+    margin: 0 0 4px;
+    color: #10243d;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .hero p {
+    max-width: 500px;
+    margin: 0 auto;
+    color: #10243d;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  /* Каталог калькуляторов */
+
+  .calculators {
+    width: 100%;
+    padding: 24px 0 24px;
+    background: #f2f6ff;
+  }
+
+  .calculators-inner {
+    width: calc(100% - 64px);
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 452px);
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .calculator-card {
+    width: 452px;
+    height: 400px;
+    padding: 20px 20px 10px;
+    border: 2.5px solid #10243d;
+    border-radius: 8px;
+    background: #f2f6ff;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .calculator-card-header {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+  }
+
+  .calculator-icon {
+    width: 58px;
+    height: 58px;
+    flex: 0 0 58px;
+    background: #10243d;
+    border: 2.5px solid #c79c40;
+    border-radius: 5px;
+    box-sizing: border-box;
+  }
+
+  .calculator-title {
+    min-width: 0;
+    flex: 1;
+    height: 58px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    text-align: left;
+    color: #10243d;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .calculator-title span {
+    display: block;
+  }
+
+  .calculator-subtitle {
+    margin: 12px 0 0 0px;
+    color: #10243d;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+.calculator-features {
+  margin: 10px 0 12px;
+  padding-left: 0;
+  list-style: none;
+  color: #10243d;
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.calculator-features li {
+  position: relative;
+  padding-left: 27px;
+  margin-bottom: 7px;
+}
+
+.calculator-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 3;
+  width: 15px;
+  height: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #10243d;
+  color: #c79c40;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.calculator-card-action {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 5px;
+}
+
+  .calculator-button {
+    min-width: 150px;
+    min-height: 40px;
+    padding: 8px 16px;
+    border: 1px solid #c79c40;
+    border-radius: 5px;
+    background: #10243d;
+    color: #c79c40;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .calculator-button:disabled {
+    border-color: #9aa5b2;
+    background: #dce3ed;
+    color: #7b8795;
+    cursor: not-allowed;
+  }
+
+
+  /* FOOTER */
+
+  .footer {
+    width: 100%;
+    background: #10243d;
+    color: #f2f6ff;
+  }
+
+  .footer-inner {
+    width: calc(100% - 64px);
+    max-width: 916px;
+    margin: 0 auto;
+    padding-top: 26px;
+    padding-bottom: 26px;
+
+    display: flex;
+    align-items: stretch;
+    justify-content: space-between;
+  }
+
+  .footer-info {
+    min-width: 0;
+  }
+
+  .footer-brand {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #f2f6ff;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    line-height: 24px;
+    text-decoration: none;
+  }
+
+  .disclaimer {
+    margin: 15px 0 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  .footer-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    flex-shrink: 0;
+    margin-left: 30px;
+    width: 180px;
+  }
+
+  .social-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 90%;
+    height: 24px;
+    margin: 0 auto;
+    gap: 0;
+  }
+
+  .social-links a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+  }
+
+  .social-links a:hover {
+    opacity: 0.65;
+  }
+
+  .social-links svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: #f2f6ff;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .contact-button {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: 0 16px;
+    border: 2px solid #c79c40;
+    border-radius: 8px;
+    color: #f2f6ff;
+    font-size: 17px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+    width: 100%;
+  }
+
+  .contact-button:hover {
+    background: #c79c40;
+    color: #10243d;
+  }
+  /* Экраны менее 1350 px */
+
+@media (max-width: 1349px) {
+  .calculators-inner {
+    grid-template-columns: 452px;
+    max-width: 452px;
+  }
+
+  .header-inner,
+  .footer-inner {
+    width: 452px;
+    max-width: calc(100% - 64px);
+  }
+}
+
+/* Экраны менее 750 px */
+
+@media (max-width: 749px) {
+  .header-inner {
+    min-height: 60px;
+  }
+
+  .logo img {
+    height: 38px;
+  }
+
+  .nav-link {
+    width: 38px;
+    height: 38px;
+  }
+
+  .nav-link svg {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* Экраны менее 500 px — пропорциональное масштабирование */
+
+@media (max-width: 500px) {
+  body {
+    --scale: 0.2vw;
+  }
+
+  .header-inner,
+  .footer-inner {
+    width: calc(452 * var(--scale));
+    max-width: calc(100% - 64 * var(--scale));
+  }
+
+  .header-inner {
+    min-height: calc(60 * var(--scale));
+  }
+
+  .logo img {
+    height: calc(38 * var(--scale));
+  }
+
+  .navigation {
+    gap: calc(12 * var(--scale));
+  }
+
+  .nav-link {
+    width: calc(38 * var(--scale));
+    height: calc(38 * var(--scale));
+    border-width: calc(2.2 * var(--scale));
+    border-radius: calc(6 * var(--scale));
+  }
+
+  .nav-link svg {
+    width: calc(20 * var(--scale));
+    height: calc(20 * var(--scale));
+    stroke-width: calc(2.3 * var(--scale));
+  }
+
+  .hero {
+    padding-top: calc(25 * var(--scale));
+  }
+
+  .hero-inner {
+    width: calc(452 * var(--scale));
+    max-width: calc(100% - 64 * var(--scale));
+  }
+
+  .hero h1 {
+    margin-bottom: calc(4 * var(--scale));
+    font-size: calc(30 * var(--scale));
+  }
+
+  .hero p {
+    font-size: calc(18 * var(--scale));
+  }
+
+  .calculators {
+    padding: calc(24 * var(--scale)) 0;
+  }
+
+  .calculators-inner {
+    width: calc(452 * var(--scale));
+    max-width: 100%;
+    grid-template-columns: calc(452 * var(--scale));
+    gap: calc(12 * var(--scale));
+  }
+
+  .calculator-card {
+    width: calc(452 * var(--scale));
+    height: calc(400 * var(--scale));
+    padding: calc(20 * var(--scale)) calc(20 * var(--scale)) calc(10 * var(--scale));
+    border-width: calc(2.5 * var(--scale));
+    border-radius: calc(8 * var(--scale));
+  }
+
+  .calculator-card-header {
+    gap: calc(14 * var(--scale));
+  }
+
+  .calculator-icon {
+    width: calc(58 * var(--scale));
+    height: calc(58 * var(--scale));
+    flex-basis: calc(58 * var(--scale));
+    border-width: calc(2.5 * var(--scale));
+    border-radius: calc(5 * var(--scale));
+  }
+
+  .calculator-title {
+    height: calc(58 * var(--scale));
+    font-size: calc(24 * var(--scale));
+  }
+
+  .calculator-subtitle {
+    margin-top: calc(12 * var(--scale));
+    font-size: calc(16 * var(--scale));
+  }
+
+  .calculator-features {
+    margin: calc(10 * var(--scale)) 0 calc(12 * var(--scale));
+    font-size: calc(15.5 * var(--scale));
+  }
+
+  .calculator-features li {
+    padding-left: calc(27 * var(--scale));
+    margin-bottom: calc(7 * var(--scale));
+  }
+
+  .calculator-features li::before {
+    top: calc(3 * var(--scale));
+    width: calc(15 * var(--scale));
+    height: calc(13 * var(--scale));
+    border-radius: calc(3 * var(--scale));
+    font-size: calc(14 * var(--scale));
+  }
+
+  .calculator-card-action {
+    padding-bottom: calc(5 * var(--scale));
+  }
+
+  .calculator-button {
+    min-width: calc(150 * var(--scale));
+    min-height: calc(40 * var(--scale));
+    padding: calc(8 * var(--scale)) calc(16 * var(--scale));
+    border-radius: calc(5 * var(--scale));
+    font-size: calc(14 * var(--scale));
+  }
+
+  .footer-inner {
+    padding-top: calc(26 * var(--scale));
+    padding-bottom: calc(26 * var(--scale));
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) calc(180 * var(--scale));
+    column-gap: calc(30 * var(--scale));
+  }
+
+  .footer-info {
+    display: contents;
+  }
+
+  .footer-brand {
+    margin-bottom: calc(10 * var(--scale));
+    font-size: calc(23 * var(--scale));
+    letter-spacing: calc(-0.5 * var(--scale));
+    line-height: calc(24 * var(--scale));
+  }
+
+  .disclaimer {
+    grid-column: 1 / -1;
+    margin-top: calc(12 * var(--scale));
+    font-size: calc(14 * var(--scale));
+  }
+
+  .footer-actions {
+    grid-column: 2;
+    grid-row: 1;
+    margin-left: 0;
+    width: calc(180 * var(--scale));
+    align-self: start;
+  }
+
+  .social-links {
+    height: calc(24 * var(--scale));
+  }
+
+  .social-links svg {
+    width: calc(24 * var(--scale));
+    height: calc(24 * var(--scale));
+  }
+
+  .contact-button {
+    margin-top: calc(15 * var(--scale));
+    min-height: calc(39 * var(--scale));
+    padding: 0 calc(16 * var(--scale));
+    border-width: calc(2 * var(--scale));
+    border-radius: calc(8 * var(--scale));
+    font-size: calc(17 * var(--scale));
+  }
+}
+
+</style>
+

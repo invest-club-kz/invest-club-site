@@ -401,12 +401,12 @@ const categories = [
   .footer-inner {
     width: calc(100% - clamp(20px, calc(200px - (1735px - 100vw) * 1.895), 200px));
     max-width: 2560px;
-    height: 100%;
+    height: auto;
     margin: 0 auto;
     padding-top: 26px;
 
     display: flex;
-    align-items: flex-start;
+    align-items: stretch;
     justify-content: space-between;
   }
 
@@ -426,7 +426,7 @@ const categories = [
 
   .disclaimer {
     margin: 15px 0 0;
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 600;
     line-height: 1.5;
   }
@@ -438,6 +438,7 @@ const categories = [
     flex-shrink: 0;
     margin-left: 30px;
     width: 180px;
+    position: relative;
   }
 
   .social-links {
@@ -473,7 +474,7 @@ const categories = [
   }
 
   .contact-button {
-    margin-top: 10px;
+    margin-top: auto;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -639,9 +640,18 @@ const categories = [
       font-size: 29px;
     }
 
+    .footer-info {
+        display: contents;
+    }  
+    
+
     .footer-inner {
-      height: auto;
-      padding-bottom: 24px;
+        height: auto;
+        padding-bottom: 24px;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 270px;
+        column-gap: 20px;
     }
 
     .hero-button {
@@ -661,8 +671,9 @@ const categories = [
     }
 
     .disclaimer {
-      margin-top: 25px;
-      font-size: 19.2px;
+        grid-column: 1 / -1;
+        margin-top: 12px;
+        font-size: 19.2px;
     }
 
     .languages {
@@ -679,7 +690,11 @@ const categories = [
     }
 
     .footer-actions {
-      width: 270px;
+        grid-column: 2;
+        grid-row: 1;
+        width: 270px;
+        margin-left: 0;
+        align-self: start;
     }
 
     .social-links {
@@ -693,7 +708,7 @@ const categories = [
 
     .contact-button {
       min-height: 58.5px;
-      margin-top: 15px;
+      margin-top: 12px;
       padding: 0 24px;
       border-width: 3px;
       border-radius: 12px;

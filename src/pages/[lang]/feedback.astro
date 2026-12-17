@@ -158,8 +158,10 @@ const t = translations.feedback;
         font-weight: 500;
     }
 
-    html[lang="kz"] .welcome {
-        line-height: 1.4;
+    @media (min-width: 1024px) {
+        html[lang="kz"] .welcome {
+            line-height: 1.4;
+        }
     }
 
     .welcome h1 {
@@ -170,9 +172,11 @@ const t = translations.feedback;
         letter-spacing: -0.5px;
     }
 
-     html[lang="kz"] .welcome h1 {
-        margin: 0px 0 12px;
-    }   
+    @media (min-width: 1024px) {
+        html[lang="kz"] .welcome h1 {
+            margin: 0px 0 12px;
+        }
+    }
 
     .welcome h2 {
         margin: 33px 0 15px;
@@ -181,8 +185,10 @@ const t = translations.feedback;
         font-weight: 800;
     }
 
-    html[lang="kz"] .welcome h2 {
-        margin: 30px 0 12px;
+    @media (min-width: 1024px) {
+        html[lang="kz"] .welcome h2 {
+            margin: 30px 0 12px;
+        }
     }
 
     .welcome p {
@@ -521,19 +527,19 @@ const t = translations.feedback;
         }
 
         .welcome h1 {
-        margin: 0 0 8px;
+        margin: 0 0 9px;
         font-size: 22px;
         line-height: 1.5;
         }
 
         .welcome h2 {
-        margin: 20px 0 8px;
+        margin: 20px 0 7px;
         font-size: 20px;
         line-height: 1.5;
         }
 
         .welcome p {
-        margin: 0 0 8px;
+        margin: 0 0 7px;
         }
 
         .welcome .welcome-thanks {
@@ -553,7 +559,7 @@ const t = translations.feedback;
 
     /* PROPORTIONAL SCALING: BELOW 500px */
 
-    @media (max-width: 499px) {
+    @media (max-width: 500px) {
         body {
         --scale: 0.2vw;
         }
